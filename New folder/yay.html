@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>daddy n mommy pig 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #4a6fa5 0%, #5b7db1 50%, #6b8cbe 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .heart {
+            font-size: 2em;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-hint {
+            margin-top: 40px;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .memory-lane-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .memory-item {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .memory-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .memory-photo {
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            overflow: hidden;
+        }
+
+        .memory-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .memory-text {
+            flex: 1;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .memory-item:nth-child(even) .memory-text {
+            text-align: right;
+        }
+
+        .memory-text h3 {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        .memory-text p {
+            font-size: 1em;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .memory-item, .memory-item:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .memory-text, .memory-item:nth-child(even) .memory-text {
+                text-align: center;
+            }
+
+            .memory-photo {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        .question-section {
+            position: relative;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background: white;
+            color: #4a6fa5;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        #noBtn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            position: relative;
+        }
+
+        .final-message {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .final-message h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .hearts-explosion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 3s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-1000px) rotate(360deg);
+            }
+        }
+
+        .timeline {
+            font-size: 1.5em;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .photo-placeholder {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .couple-photo {
+            max-width: 400px;
+            width: 90%;
+            height: auto;
+            border-radius: 20px;
+            margin: 30px auto;
+            display: block;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-explosion" id="heartsExplosion"></div>
+
+    <!-- Landing Section -->
+    <div class="section">
+        <h1>HAPPIE FIRST MONTHH LOVEE <span class="heart">💙</span></h1>
+        <div class="timeline">
+            i hope mera suar loves this <3
+        </div>
+        <p>neverr thought i'd be doin this but heree we areee, like the things i do for you omd? 😔 but like mwah<33</p>
+        <div class="scroll-hint">↓ Scroll down ↓</div>
+    </div>
+
+    <!-- Our Story Section -->
+    <div class="section">
+        <h2>Me n My billu </h2>
+        <p>A month ago, something amazinggg started andddd even though we're miles apart, you make my every single dayy better. Every text, every call, every moment with you reminds me of how luckyyy I am to have you as My Boyfriend.</p>
+        <img src="image.png" alt="Memory" class="couple-photo">
+        <p>(humari pic hoti but kisi ko toh 2500kms dur rehna tha 💔)</p>
+    </div>
+
+    <!-- Memory Lane Section -->
+    <div class="section">
+        <h2>padhlo? like idk ye kya hai but yesh. </h2>
+        <div class="memory-lane-container">
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <img src="image1.png" alt="Memory 1">
+                </div>
+                <div class="memory-text">
+                    <h3>THIS WAS THE CUTEST THING EVER</h3>
+                    <p>I might've not said it or reacted that way but i was on cloudd ninee after you asking me n like omddd it was the cutestt thing everr.</p>
+                </div>
+            </div>
+
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <img src="image2.png" alt="Memory 2">
+                </div>
+                <div class="memory-text">
+                    <h3>UHHH CUTEST THING EVER PART 2?</h3>
+                    <p>i remember i was smilin the entireee time while we were doin this, i lowk be smilin all the time when were talkin but like iss time pr aur bhi zaada and like mwah aisi hi flowers aap meko dena when we meet <33 yay </p>
+                </div>
+            </div>
+
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <img src="image3.png" alt="Memory 3">
+                </div>
+                <div class="memory-text">
+                    <h3>UMM THE DAY WE MET?</h3>
+                    <p>the first text u sent me wasnt the most normal thing to do but like tere baare me normal hai hi kya. but like i loveddd how talkin to u, even though we had just met, felt so nice, like i was genuinely pretty comfortable w you and like you somehow got me callin u on the same day asw and like aasdsjagajg idk how u managed but like eeesh im so happy you did. </p>
+                </div>
+            </div>
+
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <img src="image4.png" alt="Memory 4">
+                </div>
+                <div class="memory-text">
+                    <h3>ROBLOXX</h3>
+                    <p>okayy (yes i did not have a better picture) ik teko minecraft bhi khelna tha but baadme pakka. but like playin roblox w u was sooooooo fun though it was lowk pretty annoying how tu meko baar baar pull krra tha and lmao the kissy thing u do during the game is adorable😭😭 like atp ik im callin everythin cute but aap ho hi itte pyare <33 </p>
+                </div>
+            </div>
+
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <img src="image5.png" alt="Memory 5">
+                </div>
+                <div class="memory-text">
+                    <h3>APPRECIATION OMD?</h3>
+                    <p> 👈🥺 this is my preciousss baby darling handsomee pretty lovelyy cutie babycakess and also mera monki suar sukha kallu "burnt fy" umm aur kya thaa yesh my papi daddy pig what nottttt 😭😭 like my favv personn ever. I love you so muchhhh, tejassss. </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Section -->
+    <div class="section question-section">
+        <div id="questionDiv">
+            <h2>ummm soooooo?</h2>
+            <p style="font-size: 1.8em; margin: 40px 0;">Ready to be stuck w me forever? 💙</p>
+            <div class="buttons-container">
+                <button id="yesBtn" onclick="sayYes()">Yes! 💙</button>
+                <button id="noBtn" onclick="sayNo()">No</button>
+            </div>
+        </div>
+        <div class="final-message" id="finalMessage">
+            <h2>YAYAYAYYA 💙</h2>
+            <p style="font-size: 1.5em;">I LOVE YOUU SOOOO MUCHHH </p>
+            <p style="font-size: 1.2em; margin-top: 30px;">likeeee ittaaaaaaaaaaaaaa zaaaada ki ion even know how to tell you mwah mwah mwah i love you so muchhh aaandddddd here's to many more months, years, and a lifetime of usss, meko chhoda toh mene gussa hojana aur like maarungi bhi. bohot zaada.😔😔</p>
+            <div class="heart" style="font-size: 4em; margin-top: 30px;">💙</div>
+            <p style="margin-top: 40px; font-size: 1em; opacity: 0.9;">Love, Rashiiii</p>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const noBtn = document.getElementById('noBtn');
+
+        function sayNo() {
+            noClickCount++;
+            
+            if (noClickCount === 1) {
+                noBtn.textContent = "Are you sure? 🥺";
+            } else if (noClickCount === 2) {
+                noBtn.textContent = "Please?? 💕";
+            } else if (noClickCount === 3) {
+                noBtn.textContent = "abbee yaaar? 🥺";
+            } else {
+                // Make button run away
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+                noBtn.textContent = "Can't click me, nuh uh💔";
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('questionDiv').style.display = 'none';
+            document.getElementById('finalMessage').style.display = 'block';
+            
+            // Create hearts explosion
+            const heartsContainer = document.getElementById('heartsExplosion');
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = '💙';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 0.5 + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
